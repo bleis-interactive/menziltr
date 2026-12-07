@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenzilTR - Şarj İstasyonları</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f6;color:#17212b}
+  .card{background:#fff;border-radius:16px;padding:32px 28px;max-width:360px;width:calc(100% - 48px);text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  .logo{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 16px}
+  h1{font-size:24px;margin:0 0 8px}
+  p{margin:0 0 24px;color:#52606d;line-height:1.5}
+  a.btn{display:block;padding:14px 16px;margin:10px 0;border-radius:10px;background:#17212b;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="logo" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MenzilTR"><rect fill="#C4F82A" width="1024" height="1024"/><path d="M288,664.000002 L288,440.000002 C288,378.144109 338.144109,328.000002 400,328.000002 C461.855891,328.000002 512,378.144109 512,440.000002 L512,664.000002 M512,440 C512,378.144108 562.144108,328 624,328 C685.855892,328 736,378.144108 736,440 L736,460" fill="none" stroke="#111310" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><path d="M736,700.8 C736,700.8 680,648 680,604.8 C680,573.872054 705.072054,548.8 736,548.8 C766.927946,548.8 792,573.872054 792,604.8 C792,648 736,700.8 736,700.8 Z" fill="#111310"/><polygon stroke="#C4F82A" stroke-width="4" fill="#C4F82A" stroke-linejoin="round" points="747.4 573.6 713.8 624 735.4 624 727.4 661.6 761 610.4 739.4 610.4"/><ellipse fill="none" stroke="#111310" stroke-width="9.6" cx="736" cy="722.4" rx="35.2" ry="10.4"/></svg>
+  <h1>MenzilTR</h1>
+  <p id="msg">Uygulamayı indirmek için mağazanızı seçin.</p>
+  <a class="btn" href="https://apps.apple.com/tr/app/menziltr-%C5%9Farj-i-stasyonlar%C4%B1/id6836781228">App Store'dan indir</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.bleisinteractive.menziltr">Google Play'den indir</a>
+</div>
+<script>
+(function () {
+  var IOS = "https://apps.apple.com/tr/app/menziltr-%C5%9Farj-i-stasyonlar%C4%B1/id6836781228";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.bleisinteractive.menziltr";
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isIOS) { document.getElementById("msg").textContent = "App Store'a yönlendiriliyorsunuz..."; window.location.replace(IOS); }
+  else if (isAndroid) { document.getElementById("msg").textContent = "Google Play'e yönlendiriliyorsunuz..."; window.location.replace(ANDROID); }
+})();
+</script>
+</body>
+</html>
